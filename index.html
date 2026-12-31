@@ -1,0 +1,931 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Istiack Ahmed · Statistician &amp; Researcher</title>
+  <meta property="og:title" content="Istiack Ahmed · Statistician &amp; Researcher">
+  <meta property="og:type" content="website">
+  <meta name="description" content="Istiack Ahmed: M.Sc. in Statistics (University of Rajshahi), Teaching Assistant, and researcher in survival analysis, machine learning, computational statistics, and population health.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      color-scheme:light;
+      --paper:#f4f8fc;
+      --surface:rgba(255,255,255,.64);
+      --surface-2:rgba(255,255,255,.52);
+      --ink:#0f172a;
+      --ink-soft:#334155;
+      --muted:#64748b;
+      --line:rgba(15,23,42,.09);
+      --accent:#0067b8;
+      --data:#0067b8;
+      --good:#16a34a;
+      --warn:#d97706;
+      --info:#4f46e5;
+      --font-display:'Plus Jakarta Sans','Inter',system-ui,sans-serif;
+      --font-body:'Inter',system-ui,-apple-system,sans-serif;
+      --font-mono:'JetBrains Mono',ui-monospace,monospace;
+      --radius-sm:8px;
+      --radius-md:14px;
+      --radius-lg:20px;
+      --sp-2:.5rem;
+      --sp-3:.75rem;
+      --sp-4:1rem;
+      --sp-5:1.5rem;
+      --sp-6:2rem;
+      --sp-7:2.75rem;
+      --sp-8:4rem;
+      --dur:240ms;
+      --glass-bg:rgba(255,255,255,.58);
+      --glass-bg-hover:rgba(255,255,255,.82);
+      --glass-border:rgba(255,255,255,.78);
+      --glass-shadow:0 10px 34px rgba(15,23,42,.08),0 1px 3px rgba(15,23,42,.05),inset 0 1px 0 rgba(255,255,255,.92),inset 0 -1px 0 rgba(15,23,42,.04);
+      --glass-shadow-hover:0 18px 46px rgba(15,23,42,.12),0 2px 6px rgba(15,23,42,.06),inset 0 1px 0 rgba(255,255,255,.98);
+      --glass-blur:blur(22px) saturate(185%);
+    }
+
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+    html{scroll-padding-top:76px;scroll-behavior:smooth;}
+    body{
+      font-family:var(--font-body);
+      color:var(--ink);
+      line-height:1.65;
+      background-color:#eef3f9;
+      background-image:
+        radial-gradient(52% 46% at 12% 14%, rgba(56,189,248,.22) 0%, rgba(56,189,248,0) 70%),
+        radial-gradient(48% 44% at 88% 18%, rgba(129,140,248,.20) 0%, rgba(129,140,248,0) 72%),
+        radial-gradient(50% 48% at 78% 66%, rgba(45,212,191,.18) 0%, rgba(45,212,191,0) 70%),
+        radial-gradient(55% 45% at 18% 82%, rgba(251,191,36,.14) 0%, rgba(251,191,36,0) 72%),
+        linear-gradient(180deg, #f4f8fc 0%, #ebf1f8 50%, #f3f6fb 100%);
+      background-attachment:fixed;
+      -webkit-font-smoothing:antialiased;
+    }
+    img{max-width:100%;display:block;}
+    a{color:var(--accent);text-decoration:none;}
+    .tabular{font-variant-numeric:tabular-nums;}
+
+    /* Scroll CDF Bar */
+    #cdf-track{position:fixed;top:0;left:0;right:0;height:3px;z-index:120;background:rgba(255,255,255,.45);}
+    #cdf-fill{height:100%;width:0%;background:linear-gradient(90deg,#0067b8,#38bdf8,#818cf8);transition:width 80ms linear;}
+    #cdf-label{
+      position:fixed;top:74px;right:12px;z-index:120;
+      font-family:var(--font-mono);font-size:.66rem;letter-spacing:.03em;
+      color:var(--muted);padding:2px 7px;border-radius:6px;
+      background:rgba(255,255,255,.72);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
+      border:1px solid rgba(255,255,255,.85);opacity:0;transition:opacity var(--dur);pointer-events:none;
+    }
+    #cdf-label.show{opacity:1;}
+
+    /* Topbar (right-anchored Liquid Glass starting at logo) */
+    .axis-nav{display:none;}
+    @media (min-width:960px){
+      .axis-nav{
+        position:fixed;top:3px;right:0;left:auto;width:auto;max-width:calc(100vw - 1rem);height:64px;
+        display:flex;flex-direction:row;align-items:center;justify-content:flex-start;gap:1.35rem;
+        padding:0 clamp(1.15rem,2.2vw,1.9rem);
+        background:rgba(255,255,255,.64);
+        backdrop-filter:blur(26px) saturate(200%);-webkit-backdrop-filter:blur(26px) saturate(200%);
+        border-left:1px solid rgba(255,255,255,.82);
+        border-bottom:1px solid rgba(255,255,255,.82);
+        border-radius:0 0 0 22px;
+        box-shadow:0 8px 30px rgba(15,23,42,.08),inset 0 1px 0 rgba(255,255,255,.95);
+        z-index:100;
+      }
+      .axis-nav .brand{display:flex;align-items:center;gap:.7rem;text-decoration:none;flex:none;}
+      .axis-nav .brand svg{flex:none;transition:transform var(--dur);}
+      .axis-nav .brand:hover svg{transform:scale(1.06);}
+      .axis-nav .brand-text{display:flex;flex-direction:column;line-height:1.15;}
+      .axis-nav .brand-text b{font-size:.98rem;font-weight:700;color:#0f172a;}
+      .axis-nav .brand-text small{font-size:.72rem;color:#475569;font-weight:500;}
+      .axis-nav ol{
+        list-style:none;display:flex;flex-direction:row;align-items:center;
+        gap:clamp(.75rem,1.4vw,1.35rem);overflow-x:auto;scrollbar-width:none;
+      }
+      .axis-nav ol::-webkit-scrollbar{display:none;}
+      .axis-nav a{
+        display:flex;align-items:center;gap:.38rem;white-space:nowrap;position:relative;
+        font-size:.75rem;letter-spacing:.07em;text-transform:uppercase;font-weight:500;
+        color:#334155;padding:.45rem .1rem;transition:color var(--dur);
+      }
+      .axis-nav a:hover,.axis-nav a.active{color:#0067b8;font-weight:600;}
+      .axis-nav .tick{width:5px;height:5px;border-radius:50%;background:rgba(15,23,42,.18);transition:all var(--dur);flex:none;}
+      .axis-nav a.active .tick{background:#0067b8;box-shadow:0 0 0 4px rgba(0,103,184,.18);}
+      .axis-nav a::after{
+        content:'';position:absolute;left:0;right:0;bottom:0;height:2px;
+        background:linear-gradient(90deg,#0067b8,#38bdf8);
+        transform:scaleX(0);transform-origin:center;transition:transform 240ms cubic-bezier(.22,1,.36,1);
+      }
+      .axis-nav a.active::after,.axis-nav a:hover::after{transform:scaleX(1);}
+      .mobile-nav{display:none !important;}
+    }
+
+    .mobile-nav{
+      position:sticky;top:3px;z-index:95;display:flex;overflow-x:auto;gap:.45rem;
+      padding:.65rem 1rem;
+      background:rgba(255,255,255,.68);backdrop-filter:blur(22px) saturate(190%);-webkit-backdrop-filter:blur(22px) saturate(190%);
+      border-bottom:1px solid rgba(255,255,255,.8);box-shadow:0 4px 20px rgba(15,23,42,.07);
+      scrollbar-width:none;
+    }
+    .mobile-nav::-webkit-scrollbar{display:none;}
+    .mobile-nav a{
+      flex:none;font-size:.76rem;letter-spacing:.04em;text-transform:uppercase;font-weight:500;
+      color:#1e293b;padding:.38rem .82rem;border-radius:999px;
+      background:rgba(255,255,255,.68);border:1px solid rgba(255,255,255,.88);
+      box-shadow:0 2px 8px rgba(15,23,42,.05),inset 0 1px 0 rgba(255,255,255,.9);
+    }
+    .mobile-nav a.active{color:#fff;background:linear-gradient(135deg,#0067b8,#0ea5e9);border-color:rgba(255,255,255,.45);}
+
+    /* Layout & Typography */
+    .wrap{width:min(1160px,calc(100% - clamp(2rem,6vw,5rem)));margin-inline:auto;}
+    .section{padding-block:clamp(4rem,7vw,6.25rem);border-bottom:1px solid rgba(15,23,42,.07);}
+    .section-head{margin-bottom:var(--sp-6);}
+    .eyebrow{
+      font-family:var(--font-mono);font-size:.74rem;letter-spacing:.12em;text-transform:uppercase;
+      color:var(--accent);font-weight:600;margin-bottom:.5rem;
+    }
+    .h2{
+      font-family:var(--font-display);font-size:clamp(1.85rem,1.25rem + 2vw,2.75rem);
+      font-weight:700;letter-spacing:-.025em;line-height:1.15;color:var(--ink);
+    }
+    .lead{
+      margin-top:var(--sp-3);max-width:68ch;color:var(--ink-soft);font-size:1.02rem;line-height:1.7;
+    }
+    .interests-row{display:flex;flex-wrap:wrap;gap:.55rem;margin-top:var(--sp-5);}
+
+    /* Liquid Glass Buttons & Chips */
+    .btn{
+      display:inline-flex;align-items:center;gap:.45rem;font-family:var(--font-body);
+      font-size:.88rem;font-weight:600;padding:.72rem 1.35rem;border-radius:999px;cursor:pointer;
+      transition:transform 220ms cubic-bezier(.22,1,.36,1),box-shadow 240ms ease,background 220ms ease,color 220ms ease,border-color 220ms ease;
+    }
+    .btn:hover{transform:translateY(-2px);}
+    .btn:active{transform:translateY(0) scale(.98);}
+    .btn-primary{
+      background:linear-gradient(135deg,#0072cc 0%,#0ea5e9 100%);color:#fff;
+      border:1px solid rgba(255,255,255,.38);
+      box-shadow:0 8px 22px rgba(0,103,184,.28),inset 0 1px 0 rgba(255,255,255,.48);
+    }
+    .btn-primary:hover{box-shadow:0 12px 28px rgba(0,103,184,.36),inset 0 1px 0 rgba(255,255,255,.62);}
+    .btn-ghost,.btn-secondary{
+      background:rgba(255,255,255,.58);backdrop-filter:blur(14px) saturate(180%);-webkit-backdrop-filter:blur(14px) saturate(180%);
+      color:#0f172a;border:1px solid rgba(255,255,255,.82);
+      box-shadow:0 4px 14px rgba(15,23,42,.06),inset 0 1px 0 rgba(255,255,255,.92);
+    }
+    .btn-ghost:hover,.btn-secondary:hover{background:rgba(255,255,255,.86);color:#0067b8;}
+    .chip{
+      display:inline-flex;align-items:center;padding:.38rem .88rem;border-radius:999px;
+      font-size:.82rem;font-weight:500;color:var(--ink-soft);
+      background:rgba(255,255,255,.56);backdrop-filter:blur(14px) saturate(170%);-webkit-backdrop-filter:blur(14px) saturate(170%);
+      border:1px solid rgba(255,255,255,.82);
+      box-shadow:0 3px 12px rgba(15,23,42,.05),inset 0 1px 0 rgba(255,255,255,.9);
+      transition:transform 220ms cubic-bezier(.34,1.56,.64,1),background 220ms ease,border-color 220ms ease;
+    }
+    .chip:hover{transform:translateY(-2px);background:rgba(255,255,255,.86);border-color:rgba(0,103,184,.32);}
+
+    /* Open Editorial Hero */
+    @keyframes heroTextAppear{
+      from{opacity:0;transform:translateY(22px);filter:blur(6px);}
+      to{opacity:1;transform:translateY(0);filter:blur(0);}
+    }
+    .hero{
+      min-height:100vh;display:flex;align-items:center;justify-content:flex-start;
+      padding:calc(64px + var(--sp-6)) 0 var(--sp-8);border-bottom:0;
+      background:
+        linear-gradient(90deg, rgba(10,18,32,.78) 0%, rgba(10,18,32,.52) 42%, rgba(10,18,32,.16) 70%, rgba(10,18,32,.04) 100%),
+        url("background.jpg") 62% 20%/cover no-repeat;
+    }
+    @media (max-width:1024px){
+      .hero{
+        align-items:flex-end;
+        background:
+          linear-gradient(180deg, rgba(10,18,32,.10) 0%, rgba(10,18,32,.46) 52%, rgba(10,18,32,.84) 100%),
+          url("background.jpg") 50% 18%/cover no-repeat;
+      }
+    }
+    .hero-grid{
+      max-width:570px;width:100%;
+      margin:0 auto 0 clamp(1.5rem,6vw,5.5rem);
+      padding:clamp(1rem,2.5vw,2rem) 0;
+    }
+    @media (max-width:1024px){
+      .hero-grid{margin:0 auto;padding:1.5rem;}
+    }
+    .hero h1{
+      font-family:var(--font-display);color:#fff;
+      font-size:clamp(2.5rem,1.5rem + 3vw,4.1rem);font-weight:700;letter-spacing:-.025em;line-height:1.08;
+      text-shadow:0 4px 24px rgba(0,0,0,.38);
+      animation:heroTextAppear 820ms cubic-bezier(.22,1,.36,1) 120ms both;
+    }
+    .hero h1 em{font-style:normal;color:#7dd3fc;}
+    .hero .role{
+      margin-top:var(--sp-3);color:rgba(255,255,255,.95);font-family:var(--font-display);
+      font-size:clamp(1.08rem,.95rem + .55vw,1.32rem);font-weight:600;line-height:1.4;
+      text-shadow:0 2px 16px rgba(0,0,0,.36);
+      animation:heroTextAppear 820ms cubic-bezier(.22,1,.36,1) 280ms both;
+    }
+    .hero .desc{
+      margin-top:var(--sp-4);color:rgba(241,245,249,.92);font-size:1.01rem;line-height:1.72;
+      text-shadow:0 2px 14px rgba(0,0,0,.38);
+      animation:heroTextAppear 820ms cubic-bezier(.22,1,.36,1) 440ms both;
+    }
+    .hero-cta{
+      display:flex;flex-wrap:wrap;gap:.8rem;margin-top:var(--sp-6);
+      animation:heroTextAppear 820ms cubic-bezier(.22,1,.36,1) 600ms both;
+    }
+    .hero .btn-ghost{
+      background:rgba(255,255,255,.18);color:#fff;border:1px solid rgba(255,255,255,.52);
+      box-shadow:0 6px 20px rgba(0,0,0,.18),inset 0 1px 0 rgba(255,255,255,.45);
+    }
+    .hero .btn-ghost:hover{background:rgba(255,255,255,.30);color:#fff;border-color:rgba(255,255,255,.85);}
+
+    /* About */
+    .about-grid{display:grid;grid-template-columns:1fr;gap:var(--sp-7);align-items:start;}
+    @media (min-width:860px){.about-grid{grid-template-columns:1.25fr .9fr;}}
+    .about-prose p+p{margin-top:1.1rem;}
+    .about-prose p{color:var(--ink-soft);font-size:1.02rem;line-height:1.75;}
+    .about-prose strong{color:var(--ink);}
+    .fact-card{
+      padding:var(--sp-5);border-radius:18px;
+      background:var(--glass-bg);backdrop-filter:var(--glass-blur);-webkit-backdrop-filter:var(--glass-blur);
+      border:1px solid var(--glass-border);box-shadow:var(--glass-shadow);
+    }
+    .fact{display:flex;gap:.9rem;align-items:flex-start;padding:.85rem 0;}
+    .fact+.fact{border-top:1px solid rgba(15,23,42,.08);}
+    .fact svg{width:20px;height:20px;color:var(--accent);flex:none;margin-top:2px;}
+    .fact dt{font-family:var(--font-mono);font-size:.7rem;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);}
+    .fact dd{font-size:.94rem;color:var(--ink);font-weight:500;margin-top:.15rem;}
+
+    /* Unified Ribbon Cards + Hover & Click Pulse */
+    @keyframes cardClickPulse{
+      0%{transform:translateY(-6px) scale(.975);box-shadow:0 0 0 0 color-mix(in srgb,var(--card-accent,var(--accent)) 45%,transparent),var(--glass-shadow-hover);}
+      55%{transform:translateY(-8px) scale(1.022);box-shadow:0 0 0 8px color-mix(in srgb,var(--card-accent,var(--accent)) 0%,transparent),var(--glass-shadow-hover);}
+      100%{transform:translateY(-7px) scale(1.015);}
+    }
+    .ribbon-card{
+      position:relative;overflow:hidden;
+      background:var(--glass-bg);backdrop-filter:var(--glass-blur);-webkit-backdrop-filter:var(--glass-blur);
+      border:1px solid var(--glass-border);
+      border-top:4px solid var(--card-accent,var(--accent));
+      border-radius:18px;box-shadow:var(--glass-shadow);
+      transition:transform 280ms cubic-bezier(.34,1.56,.64,1),box-shadow 280ms ease,background 240ms ease,border-color 240ms ease;
+    }
+    .ribbon-card::before{
+      content:'';position:absolute;top:-38%;right:-26%;width:220px;height:220px;border-radius:50%;
+      background:radial-gradient(circle,color-mix(in srgb,var(--card-accent,var(--accent)) 20%,transparent) 0%,transparent 70%);
+      opacity:.5;pointer-events:none;transition:transform 420ms cubic-bezier(.22,1,.36,1),opacity 300ms ease;
+    }
+    .ribbon-card:hover{
+      transform:translateY(-8px) scale(1.016);
+      background:var(--glass-bg-hover);border-color:rgba(255,255,255,.96);
+      border-top-color:var(--card-accent,var(--accent));
+      box-shadow:0 20px 44px color-mix(in srgb,var(--card-accent,var(--accent)) 22%,rgba(15,23,42,.12)),0 4px 12px rgba(15,23,42,.08),inset 0 1px 0 rgba(255,255,255,.98);
+    }
+    .ribbon-card:hover::before{transform:scale(1.38);opacity:.92;}
+    .ribbon-card:active{
+      transform:translateY(-2px) scale(.982);
+      box-shadow:0 0 0 4px color-mix(in srgb,var(--card-accent,var(--accent)) 28%,transparent),0 10px 24px rgba(15,23,42,.12);
+    }
+    .is-clicked{animation:cardClickPulse 420ms cubic-bezier(.22,1,.36,1) !important;}
+
+    /* Education & Experience Grid */
+    .edu-grid{display:grid;grid-template-columns:1fr;gap:var(--sp-5);}
+    @media (min-width:860px){.edu-grid{grid-template-columns:repeat(3,minmax(0,1fr));}}
+    .tl-card{padding:var(--sp-5);display:flex;flex-direction:column;height:100%;}
+    .tl-date{font-family:var(--font-mono);font-size:.74rem;letter-spacing:.06em;text-transform:uppercase;color:var(--card-accent,var(--accent));font-weight:600;}
+    .tl-card h3{font-family:var(--font-display);font-size:1.14rem;font-weight:700;margin-top:.4rem;color:var(--ink);}
+    .tl-org{font-size:.9rem;color:var(--ink-soft);font-weight:500;margin-top:.25rem;}
+    .tl-loc{font-size:.82rem;color:var(--muted);margin-top:.15rem;}
+    .tl-desc{font-size:.9rem;color:var(--ink-soft);line-height:1.65;margin-top:.8rem;}
+
+    /* Research Projects */
+    .project-grid{display:grid;grid-template-columns:1fr;gap:var(--sp-5);}
+    @media (min-width:860px){.project-grid{grid-template-columns:repeat(2,minmax(0,1fr));}}
+    .project-card{padding:var(--sp-5);display:flex;flex-direction:column;cursor:pointer;height:100%;}
+    .project-topline{display:flex;align-items:center;justify-content:space-between;margin-bottom:var(--sp-4);}
+    .project-card-title{font-family:var(--font-display);font-size:1.22rem;font-weight:700;color:var(--card-accent,var(--accent));}
+    .project-thumb{
+      width:100%;aspect-ratio:16/9;border-radius:14px;margin-bottom:var(--sp-4);
+      display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden;
+      border:1px solid rgba(255,255,255,.88);
+      background:linear-gradient(135deg,color-mix(in srgb,var(--card-accent,var(--accent)) 13%,rgba(255,255,255,.92)) 0%,rgba(255,255,255,.76) 100%);
+    }
+    .project-thumb svg{width:76%;height:76%;transition:transform 380ms cubic-bezier(.22,1,.36,1);}
+    .project-card:hover .project-thumb svg{transform:scale(1.06);}
+    .project-card-subtitle{font-family:var(--font-display);font-size:1.08rem;line-height:1.35;font-weight:700;color:var(--ink);}
+    .project-intro{color:var(--ink-soft);font-size:.92rem;line-height:1.65;margin:.65rem 0 var(--sp-5);flex:1;}
+    .project-readmore{align-self:flex-start;margin-top:auto;}
+    .project-readmore svg{width:15px;height:15px;transition:transform 240ms cubic-bezier(.22,1,.36,1);}
+    .project-card:hover .project-readmore svg,.pub-cat-card:hover .project-readmore svg{transform:translateX(4px);}
+
+    /* Publications 4-column / 2-column showcase */
+    .pub-cards-grid{display:grid;grid-template-columns:1fr;gap:var(--sp-5);margin-top:var(--sp-6);}
+    @media (min-width:640px){.pub-cards-grid{grid-template-columns:repeat(2,minmax(0,1fr));}}
+    .pub-cat-card{padding:var(--sp-5);display:flex;flex-direction:column;cursor:pointer;height:100%;}
+    .pub-cat-visual{
+      width:100%;aspect-ratio:16/9;border-radius:14px;margin-bottom:var(--sp-4);
+      display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden;
+      border:1px solid rgba(255,255,255,.85);
+      background:linear-gradient(135deg,color-mix(in srgb,var(--card-accent,var(--accent)) 14%,rgba(255,255,255,.9)) 0%,rgba(255,255,255,.72) 100%);
+    }
+    .pub-cat-visual svg{width:68%;height:68%;transition:transform 380ms cubic-bezier(.22,1,.36,1);}
+    .pub-cat-card:hover .pub-cat-visual svg{transform:scale(1.06) translateY(-2px);}
+    .pub-cat-count{
+      position:absolute;top:.65rem;right:.65rem;min-width:2.1rem;height:2.1rem;padding:0 .55rem;
+      border-radius:999px;display:inline-flex;align-items:center;justify-content:center;
+      font-family:var(--font-mono);font-size:.95rem;font-weight:700;color:#fff;
+      background:var(--card-accent,var(--accent));
+      box-shadow:0 4px 12px color-mix(in srgb,var(--card-accent,var(--accent)) 40%,transparent);
+    }
+    .pub-cat-title{font-family:var(--font-display);font-size:1.1rem;font-weight:700;color:var(--ink);margin-bottom:var(--sp-4);flex:1;}
+
+    /* Honors & Toolkit */
+    .two-col-grid{display:grid;grid-template-columns:1fr;gap:var(--sp-5);}
+    @media (min-width:820px){.two-col-grid{grid-template-columns:repeat(2,minmax(0,1fr));}}
+    .honor-card,.skill-group{padding:var(--sp-5);}
+    .honor-card h3,.skill-group h3{font-family:var(--font-display);font-size:1.15rem;font-weight:700;margin-bottom:var(--sp-4);color:var(--ink);}
+    .honor-list{list-style:none;display:grid;gap:1rem;}
+    .honor-list li{display:flex;gap:.8rem;align-items:flex-start;}
+    .honor-list svg{width:20px;height:20px;color:var(--card-accent,var(--accent));flex:none;margin-top:2px;}
+    .honor-list .t{display:block;font-weight:600;font-size:.95rem;color:var(--ink);}
+    .honor-list .s{display:block;font-size:.84rem;color:var(--muted);margin-top:.12rem;}
+    .skill-tags{display:flex;flex-wrap:wrap;gap:.6rem;}
+    .tool-badge{
+      display:inline-flex;align-items:center;gap:.55rem;padding:.48rem .9rem;border-radius:12px;
+      background:rgba(255,255,255,.58);border:1px solid rgba(255,255,255,.84);
+      box-shadow:0 3px 12px rgba(15,23,42,.05),inset 0 1px 0 rgba(255,255,255,.9);
+      font-size:.86rem;font-weight:500;color:var(--ink);
+      transition:transform 220ms cubic-bezier(.34,1.56,.64,1),background 200ms ease,border-color 200ms ease;
+    }
+    .tool-badge:hover{transform:translateY(-2px);background:rgba(255,255,255,.88);border-color:rgba(0,103,184,.32);}
+    .tool-mark{
+      font-family:var(--font-mono);font-size:.7rem;font-weight:700;color:var(--accent);
+      background:rgba(0,103,184,.10);padding:.18rem .42rem;border-radius:6px;
+    }
+
+    /* Contact */
+    .contact-grid{display:grid;grid-template-columns:1fr;gap:var(--sp-7);align-items:start;}
+    @media (min-width:860px){.contact-grid{grid-template-columns:1.1fr 1fr;}}
+    .contact-links{display:grid;gap:.85rem;}
+    .contact-link{
+      display:flex;align-items:center;gap:1rem;padding:1rem 1.2rem;border-radius:16px;
+      background:var(--glass-bg);backdrop-filter:var(--glass-blur);-webkit-backdrop-filter:var(--glass-blur);
+      border:1px solid var(--glass-border);box-shadow:var(--glass-shadow);color:var(--ink);
+      transition:transform 240ms cubic-bezier(.22,1,.36,1),background 220ms ease,box-shadow 240ms ease;
+    }
+    .contact-link:hover{transform:translateY(-3px);background:var(--glass-bg-hover);box-shadow:var(--glass-shadow-hover);}
+    .contact-link svg{width:22px;height:22px;color:var(--accent);flex:none;transition:transform 260ms cubic-bezier(.34,1.56,.64,1);}
+    .contact-link:hover svg{transform:scale(1.14) rotate(-4deg);}
+    .contact-link .k{display:block;font-family:var(--font-mono);font-size:.68rem;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);}
+    .contact-link .v{display:block;font-weight:600;font-size:.95rem;color:var(--ink);}
+
+    /* Liquid Glass Modal */
+    @keyframes modalIn{from{opacity:0;transform:translateY(18px) scale(.97);}to{opacity:1;transform:translateY(0) scale(1);}}
+    .project-modal{
+      width:min(880px,calc(100vw - 2rem));max-height:88vh;margin:auto;padding:0;
+      border-radius:24px;background:rgba(255,255,255,.82);
+      backdrop-filter:blur(30px) saturate(200%);-webkit-backdrop-filter:blur(30px) saturate(200%);
+      border:1px solid rgba(255,255,255,.9);color:var(--ink);
+      box-shadow:0 28px 80px rgba(15,23,42,.26),inset 0 1px 0 rgba(255,255,255,.96);
+      overflow:hidden;
+    }
+    .project-modal[open]{display:flex;flex-direction:column;animation:modalIn 280ms cubic-bezier(.22,1,.36,1) both;}
+    .project-modal::backdrop{background:rgba(15,23,42,.42);backdrop-filter:blur(10px) saturate(140%);-webkit-backdrop-filter:blur(10px) saturate(140%);}
+    .project-modal-bar{
+      display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:1rem 1.5rem;
+      background:rgba(255,255,255,.55);border-bottom:1px solid rgba(15,23,42,.08);flex:none;
+    }
+    .project-kicker{font-family:var(--font-mono);font-size:.74rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:600;}
+    .project-modal-close{
+      appearance:none;width:36px;height:36px;border-radius:50%;cursor:pointer;
+      background:rgba(255,255,255,.76);border:1px solid rgba(255,255,255,.92);color:var(--ink);
+      display:inline-flex;align-items:center;justify-content:center;font-size:1.25rem;
+      box-shadow:0 2px 10px rgba(15,23,42,.08);transition:background 200ms ease,transform 200ms ease,color 200ms ease;
+    }
+    .project-modal-close:hover{background:var(--accent);color:#fff;transform:rotate(90deg);}
+    .project-modal-body{padding:clamp(1.25rem,3vw,2rem);overflow-y:auto;}
+    .project-modal-body h3{font-family:var(--font-display);font-size:clamp(1.3rem,1rem + .9vw,1.65rem);line-height:1.28;color:var(--ink);margin-bottom:var(--sp-3);}
+    .project-description{color:var(--ink-soft);line-height:1.72;margin-bottom:var(--sp-4);}
+    .project-method{display:flex;flex-wrap:wrap;gap:.5rem;margin-bottom:var(--sp-5);}
+    .project-findings{padding-left:1.2rem;color:var(--ink-soft);line-height:1.72;margin-bottom:var(--sp-4);}
+    .project-findings li+li{margin-top:.45rem;}
+    .project-note{font-size:.86rem;color:var(--muted);line-height:1.6;}
+    .pub-list{list-style:none;display:grid;gap:1rem;margin-top:var(--sp-4);}
+    .pub-item{
+      padding:1.15rem 1.25rem;border-radius:16px;
+      background:rgba(255,255,255,.68);border:1px solid rgba(255,255,255,.88);
+      box-shadow:0 4px 16px rgba(15,23,42,.06);
+    }
+    .pub-authors{color:var(--ink-soft);font-size:.92rem;}
+    .pub-me{color:var(--accent);font-weight:700;}
+    .pub-title-text{display:block;font-weight:600;color:var(--ink);margin-top:.25rem;line-height:1.5;}
+    .badge{
+      display:inline-block;font-family:var(--font-mono);font-size:.7rem;font-weight:700;
+      text-transform:uppercase;letter-spacing:.06em;padding:.24rem .62rem;border-radius:999px;margin-right:.45rem;
+      background:rgba(79,70,229,.12);color:#4f46e5;
+    }
+
+    /* Scroll Reveal */
+    .reveal{
+      opacity:0;transform:translateY(24px);
+      transition:opacity 700ms cubic-bezier(.22,1,.36,1) var(--stagger,0ms),transform 700ms cubic-bezier(.22,1,.36,1) var(--stagger,0ms);
+    }
+    .reveal.is-visible{opacity:1;transform:translateY(0);}
+
+    footer{
+      padding:1.8rem 0;text-align:center;color:var(--muted);font-size:.85rem;
+      background:rgba(255,255,255,.48);backdrop-filter:blur(18px) saturate(170%);-webkit-backdrop-filter:blur(18px) saturate(170%);
+      border-top:1px solid rgba(255,255,255,.8);
+    }
+
+    @media (prefers-reduced-motion:reduce){
+      *{transition-duration:.001ms !important;animation-duration:.001ms !important;}
+      .reveal{opacity:1 !important;transform:none !important;}
+    }
+  </style>
+</head>
+<body>
+
+<div id="cdf-track"><div id="cdf-fill"></div></div>
+<div id="cdf-label">F(x)</div>
+
+<nav class="axis-nav" aria-label="Section navigation">
+  <a class="brand" href="#hero" aria-label="Home — Istiack Ahmed">
+    <svg viewBox="0 0 48 48" width="40" height="40" aria-hidden="true">
+      <rect width="48" height="48" rx="11" fill="#0067b8"/>
+      <g fill="#fff" fill-opacity=".38"><rect x="8" y="30" width="5.4" height="8" rx="1"/><rect x="14.6" y="22" width="5.4" height="16" rx="1"/><rect x="21.3" y="16" width="5.4" height="22" rx="1"/><rect x="28" y="22" width="5.4" height="16" rx="1"/><rect x="34.6" y="30" width="5.4" height="8" rx="1"/></g>
+      <path d="M5 38 C14 38 17 11 24 11 C31 11 34 38 43 38" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/>
+      <line x1="24" y1="11" x2="24" y2="38" stroke="#fff" stroke-width="1.2" stroke-dasharray="2 2.4" opacity=".85"/>
+      <line x1="5" y1="38.8" x2="43" y2="38.8" stroke="#fff" stroke-width="1.4" stroke-linecap="round"/>
+    </svg>
+    <span class="brand-text"><b>Istiack Ahmed</b><small>Statistics</small></span>
+  </a>
+  <ol>
+    <li><a href="#hero" data-sec="hero"><span class="tick"></span>Home</a></li>
+    <li><a href="#about" data-sec="about"><span class="tick"></span>About</a></li>
+    <li><a href="#journey" data-sec="journey"><span class="tick"></span>Education</a></li>
+    <li><a href="#research-projects" data-sec="research-projects"><span class="tick"></span>Research Projects</a></li>
+    <li><a href="#research" data-sec="research"><span class="tick"></span>Publications</a></li>
+    <li><a href="#honors" data-sec="honors"><span class="tick"></span>Honors</a></li>
+    <li><a href="#skills" data-sec="skills"><span class="tick"></span>Toolkit</a></li>
+    <li><a href="#contact" data-sec="contact"><span class="tick"></span>Contact</a></li>
+  </ol>
+</nav>
+
+<nav class="mobile-nav" aria-label="Section navigation (mobile)">
+  <a href="#hero" data-sec="hero">Home</a>
+  <a href="#about" data-sec="about">About</a>
+  <a href="#journey" data-sec="journey">Education</a>
+  <a href="#research-projects" data-sec="research-projects">Research Projects</a>
+  <a href="#research" data-sec="research">Publications</a>
+  <a href="#honors" data-sec="honors">Honors</a>
+  <a href="#skills" data-sec="skills">Toolkit</a>
+  <a href="#contact" data-sec="contact">Contact</a>
+</nav>
+
+<main id="main-content">
+
+  <!-- HERO -->
+  <section id="hero" class="section hero">
+    <div class="hero-grid">
+      <h1>Istiack <em>Ahmed</em></h1>
+      <p class="role">Statistician, Teaching Assistant, and quantitative researcher.</p>
+      <p class="desc">I completed my B.Sc. and M.Sc. in Statistics at the University of Rajshahi and currently serve as a Teaching Assistant in the Department of Mathematics at Qadirabad Cantonment Sapper College. My research focuses on survival analysis for censored data, machine learning, computational statistics, and risk prediction in population health.</p>
+      <div class="hero-cta">
+        <a class="btn btn-primary" href="#contact">Get in touch</a>
+        <a class="btn btn-ghost" href="#research-projects">See the research</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about" class="section">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">About</p>
+        <h2 class="h2">Statistics, computation &amp; population health</h2>
+      </div>
+      <div class="about-grid">
+        <div class="about-prose">
+          <p>I am a statistics graduate from the <strong>University of Rajshahi</strong>, Bangladesh, where I earned both my <strong>B.Sc. (2020–2024)</strong> and <strong>M.Sc. (2024–2025)</strong> in Statistics. I currently work as a <strong>Teaching Assistant</strong> in the Department of Mathematics at <strong>Qadirabad Cantonment Sapper College</strong> in Natore, Rajshahi.</p>
+          <p>My academic interests center on <strong>survival analysis for censored data</strong>, <strong>machine learning</strong>, <strong>computational statistics</strong>, and <strong>risk prediction in population health</strong>. Alongside teaching introductory statistics, probability, mathematical statistics, and calculus, I collaborate on quantitative research spanning deep spatial survival frameworks and pediatric epidemiology.</p>
+        </div>
+        <aside class="fact-card">
+          <dl>
+            <div class="fact">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 21s-7-5.2-9.5-9.4C.6 8 2 4 6 3.2c2.3-.4 4.3.8 6 2.8 1.7-2 3.7-3.2 6-2.8 4 .8 5.4 4.8 3.5 8.4C19 15.8 12 21 12 21Z" stroke-linejoin="round"/></svg>
+              <div><dt>Based in</dt><dd>Rajshahi, Bangladesh</dd></div>
+            </div>
+            <div class="fact">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 19.5V6a2 2 0 0 1 2-2h9l5 5v10.5a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2Z" stroke-linejoin="round"/><path d="M14 4v5h5" stroke-linejoin="round"/></svg>
+              <div><dt>Field</dt><dd>Survival Analysis, Machine Learning, Computational Statistics, Population Health</dd></div>
+            </div>
+            <div class="fact">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 3 2 8.5 12 14l10-5.5L12 3Z" stroke-linejoin="round"/><path d="M6 11.5V16c0 1.7 2.7 3 6 3s6-1.3 6-3v-4.5" stroke-linejoin="round"/></svg>
+              <div><dt>Alma Mater</dt><dd>University of Rajshahi (B.Sc. &amp; M.Sc. in Statistics)</dd></div>
+            </div>
+            <div class="fact">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="4" width="18" height="14" rx="1.5"/><path d="M3 8h18M8 4v4" stroke-linecap="round"/></svg>
+              <div><dt>Current Role</dt><dd>Teaching Assistant, Qadirabad Cantonment Sapper College</dd></div>
+            </div>
+          </dl>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- EDUCATION & EXPERIENCE -->
+  <section id="journey" class="section">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">Education &amp; Experience</p>
+        <h2 class="h2">Academic path &amp; teaching</h2>
+        <p class="lead">From undergraduate and graduate training in Statistics at the University of Rajshahi to teaching quantitative courses in Natore.</p>
+      </div>
+      <div class="edu-grid">
+        <article class="ribbon-card tl-card" style="--card-accent:#0067b8;">
+          <span class="tl-date">Jan 2026 – Present</span>
+          <h3>Teaching Assistant</h3>
+          <p class="tl-org">Qadirabad Cantonment Sapper College</p>
+          <p class="tl-loc">Department of Mathematics · Natore, Rajshahi, Bangladesh</p>
+          <p class="tl-desc">Lead recitations, hold office hours, and grade assignments in introductory statistics, probability, mathematical statistics, and calculus.</p>
+        </article>
+        <article class="ribbon-card tl-card" style="--card-accent:#059669;">
+          <span class="tl-date">2024 – 2025</span>
+          <h3>M.Sc. in Statistics</h3>
+          <p class="tl-org">University of Rajshahi</p>
+          <p class="tl-loc">Rajshahi, Bangladesh</p>
+          <p class="tl-desc">Graduate training in statistical theory, computational statistics, survival analysis for censored data, and applied modeling.</p>
+        </article>
+        <article class="ribbon-card tl-card" style="--card-accent:#7c3aed;">
+          <span class="tl-date">2020 – 2024</span>
+          <h3>B.Sc. in Statistics</h3>
+          <p class="tl-org">University of Rajshahi</p>
+          <p class="tl-loc">Rajshahi, Bangladesh</p>
+          <p class="tl-desc">Core foundation in probability, statistical inference, regression analysis, survey methodology, and undergraduate applied research.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- RESEARCH PROJECTS -->
+  <section id="research-projects" class="section">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">Research Projects</p>
+        <h2 class="h2">From question to evidence</h2>
+        <p class="lead">Selected research work—click any card to view the project overview and methods.</p>
+      </div>
+      <div class="project-grid">
+        <article class="ribbon-card project-card" tabindex="0" role="button" aria-label="Open Project 1 details" style="--card-accent:#0067b8;" data-modal-kicker="Project 1 · Undergraduate Research">
+          <div class="project-topline">
+            <h3 class="project-card-title">Project 1</h3>
+          </div>
+          <div class="project-thumb" aria-hidden="true">
+            <svg viewBox="0 0 180 100" fill="none">
+              <circle cx="54" cy="50" r="30" fill="#fff" stroke="#0067b8" stroke-width="2.4"/>
+              <path d="M54 30v20l14 9" stroke="#0067b8" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+              <rect x="102" y="56" width="14" height="24" rx="3" fill="#bae6fd"/>
+              <rect x="122" y="42" width="14" height="38" rx="3" fill="#38bdf8"/>
+              <rect x="142" y="24" width="14" height="56" rx="3" fill="#0067b8"/>
+              <path d="M104 48 128 34 150 18" stroke="#0284c7" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="3 3"/>
+            </svg>
+          </div>
+          <h4 class="project-card-subtitle">The Effect of Time Management on Academic Performance Among Rajshahi University Students</h4>
+          <p class="project-intro">An undergraduate survey study at the University of Rajshahi examining how daily study planning, prioritization, and time-management habits relate to student academic outcomes.</p>
+          <button type="button" class="btn btn-primary project-readmore">Read More <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></button>
+          <template class="card-full-tpl">
+            <h3>The Effect of Time Management on Academic Performance Among Rajshahi University Students</h3>
+            <p class="project-description">Conducted as an undergraduate research project in the Department of Statistics at the University of Rajshahi, this study investigates how time-management practices—such as scheduling, goal setting, and balancing coursework—associate with academic performance among university students.</p>
+            <div class="project-method">
+              <span class="chip">Survey design &amp; analysis</span>
+              <span class="chip">Exploratory data analysis</span>
+              <span class="chip">Regression modeling</span>
+              <span class="chip">R &amp; SPSS</span>
+            </div>
+            <ul class="project-findings">
+              <li>Collected and cleaned student-level survey responses measuring time-management dimensions alongside academic performance indicators.</li>
+              <li>Applied descriptive and regression-based statistical methods to quantify which study habits showed the clearest association with academic achievement.</li>
+            </ul>
+            <p class="project-note">Undergraduate research project, Department of Statistics, University of Rajshahi.</p>
+          </template>
+        </article>
+
+        <article class="ribbon-card project-card" tabindex="0" role="button" aria-label="Open Project 2 details" style="--card-accent:#059669;" data-modal-kicker="Project 2 · Collaborative Research">
+          <div class="project-topline">
+            <h3 class="project-card-title">Project 2</h3>
+          </div>
+          <div class="project-thumb" aria-hidden="true">
+            <svg viewBox="0 0 180 100" fill="none">
+              <path d="M22 76 C50 74, 72 58, 96 42 C118 28, 138 22, 160 20" stroke="#059669" stroke-width="3" stroke-linecap="round"/>
+              <path d="M22 76 C54 75, 82 68, 108 58 C130 50, 146 44, 160 40" stroke="#10b981" stroke-width="2.2" stroke-dasharray="4 4" stroke-linecap="round"/>
+              <circle cx="58" cy="64" r="5" fill="#fff" stroke="#059669" stroke-width="2.2"/>
+              <circle cx="96" cy="42" r="5" fill="#fff" stroke="#059669" stroke-width="2.2"/>
+              <circle cx="136" cy="24" r="5" fill="#059669"/>
+              <line x1="20" y1="80" x2="162" y2="80" stroke="#94a3b8" stroke-width="1.6"/>
+              <line x1="20" y1="16" x2="20" y2="80" stroke="#94a3b8" stroke-width="1.6"/>
+            </svg>
+          </div>
+          <h4 class="project-card-subtitle">Deep Spatial Survival Modeling Under Right-Censoring (IPCW-NNGLS)</h4>
+          <p class="project-intro">Collaborative methodological work exploring neural network generalized least squares combined with inverse probability of censoring weights to model correlated failure times.</p>
+          <button type="button" class="btn btn-primary project-readmore">Read More <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></button>
+          <template class="card-full-tpl">
+            <h3>A Spatially-Decorrelated Deep Survival Framework: Inverse Probability of Censoring Weighted Neural Network Generalized Least Squares (IPCW-NNGLS)</h3>
+            <p class="project-description">Collaborative manuscript in preparation with Md Polash Ali and Dr. Jie Min. The project examines how spatial residual whitening via Nearest Neighbor Gaussian Processes (NNGP) can be paired with Kaplan–Meier and Cause-Specific Cox inverse probability of censoring weights inside a deep neural network for right-censored survival data.</p>
+            <div class="project-method">
+              <span class="chip">Survival analysis</span>
+              <span class="chip">Inverse probability weighting</span>
+              <span class="chip">Spatial correlation (NNGP)</span>
+              <span class="chip">Python (PyTorch) &amp; R (BRISC)</span>
+            </div>
+            <p class="project-note">Manuscript in preparation: Ali, M.P., Ahmed, I., &amp; Min, J.</p>
+          </template>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- PUBLICATIONS -->
+  <section id="research" class="section">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">Publications</p>
+        <h2 class="h2">Research in progress</h2>
+        <p class="lead">Ongoing manuscripts in survival analysis for censored data, deep spatial modeling, and population health.</p>
+        <div class="interests-row">
+          <span class="chip">Survival Analysis</span>
+          <span class="chip">Machine Learning</span>
+          <span class="chip">Computational Statistics</span>
+          <span class="chip">Population Health</span>
+        </div>
+      </div>
+
+      <div class="pub-cards-grid">
+        <article class="ribbon-card pub-cat-card" tabindex="0" role="button" aria-label="Open Manuscripts in Preparation list" style="--card-accent:var(--info);" data-modal-kicker="Manuscripts in Preparation · 2 Manuscripts">
+          <div class="pub-cat-visual" aria-hidden="true">
+            <span class="pub-cat-count tabular">2</span>
+            <svg viewBox="0 0 140 90" fill="none">
+              <rect x="26" y="14" width="60" height="64" rx="7" fill="#fff" stroke="#4f46e5" stroke-width="2.2"/>
+              <path d="M38 30h34M38 40h26M38 50h30M38 60h18" stroke="#4338ca" stroke-width="2.2" stroke-linecap="round" opacity=".5"/>
+              <path d="M84 58 106 36a5.5 5.5 0 0 1 7.8 7.8L91.8 65.8 80 69l4-11Z" fill="#eef2ff" stroke="#4f46e5" stroke-width="2.2" stroke-linejoin="round"/>
+            </svg>
+          </div>
+          <h3 class="pub-cat-title">Manuscripts in Preparation</h3>
+          <button type="button" class="btn btn-primary project-readmore">See the articles <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></button>
+          <template class="card-full-tpl">
+            <h3><span class="badge">In Preparation</span> Manuscripts</h3>
+            <ul class="pub-list">
+              <li class="pub-item">
+                <span class="pub-authors">Ali, M.P., <strong class="pub-me">Ahmed, I.</strong>, Ukpong, I., &amp; Ahmmad, M.R.</span>
+                <span class="pub-title-text">Differential Associations Between Higher Birth Order and Autism Spectrum Disorder with Family Dynamics Among African-American Children.</span>
+              </li>
+              <li class="pub-item">
+                <span class="pub-authors">Ali, M.P., <strong class="pub-me">Ahmed, I.</strong>, &amp; Min, J.</span>
+                <span class="pub-title-text">A Spatially-Decorrelated Deep Survival Framework: Inverse Probability of Censoring Weighted Neural Network Generalized Least Squares (IPCW-NNGLS).</span>
+              </li>
+            </ul>
+          </template>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- HONORS -->
+  <section id="honors" class="section">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">Recognition</p>
+        <h2 class="h2">Awards &amp; Service</h2>
+      </div>
+      <div class="two-col-grid">
+        <div class="ribbon-card honor-card" style="--card-accent:#d97706;">
+          <h3>Awards &amp; Honors</h3>
+          <ul class="honor-list">
+            <li>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="8" r="5.2"/><path d="M8.5 12.7 7 21l5-2.6 5 2.6-1.5-8.3" stroke-linejoin="round"/></svg>
+              <span><span class="t">Sonali Bank Foundation Merit Scholarship</span><span class="s">Bangladesh, 2018</span></span>
+            </li>
+            <li>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="8" r="5.2"/><path d="M8.5 12.7 7 21l5-2.6 5 2.6-1.5-8.3" stroke-linejoin="round"/></svg>
+              <span><span class="t">Shahjalal Islami Bank Foundation Merit Scholarship</span><span class="s">Bangladesh, 2016</span></span>
+            </li>
+          </ul>
+        </div>
+        <div class="ribbon-card honor-card" style="--card-accent:#0067b8;">
+          <h3>Leadership &amp; Service</h3>
+          <ul class="honor-list">
+            <li>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2.4"/><path d="M3 20c.6-3.6 3-5.6 6-5.6s5.4 2 6 5.6M15.5 14.8c2.3.2 4 1.9 4.5 5.2" stroke-linecap="round"/></svg>
+              <span><span class="t">Member, Outlier</span><span class="s">Organization of Rajshahi University Statisticians, 2024–2025</span></span>
+            </li>
+            <li>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2.4"/><path d="M3 20c.6-3.6 3-5.6 6-5.6s5.4 2 6 5.6M15.5 14.8c2.3.2 4 1.9 4.5 5.2" stroke-linecap="round"/></svg>
+              <span><span class="t">Member, RU Students' Association of Chapainawabganj</span><span class="s">University of Rajshahi, 2023–2024</span></span>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TOOLKIT -->
+  <section id="skills" class="section">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">Toolkit</p>
+        <h2 class="h2">What I build with</h2>
+      </div>
+      <div class="two-col-grid">
+        <div class="ribbon-card skill-group" style="--card-accent:#4f46e5;">
+          <h3>Programming &amp; Modeling</h3>
+          <div class="skill-tags">
+            <span class="tool-badge"><span class="tool-mark">R</span>R (survey, BRISC)</span>
+            <span class="tool-badge"><span class="tool-mark">Py</span>Python (PyTorch)</span>
+            <span class="tool-badge"><span class="tool-mark">SAS</span>SAS</span>
+            <span class="tool-badge"><span class="tool-mark">STA</span>Stata</span>
+            <span class="tool-badge"><span class="tool-mark">SPSS</span>SPSS</span>
+          </div>
+        </div>
+        <div class="ribbon-card skill-group" style="--card-accent:#0d9488;">
+          <h3>Mapping &amp; Reporting</h3>
+          <div class="skill-tags">
+            <span class="tool-badge"><span class="tool-mark">GIS</span>QGIS</span>
+            <span class="tool-badge"><span class="tool-mark">TeX</span>LaTeX</span>
+            <span class="tool-badge"><span class="tool-mark">KN</span>KNIME</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact" class="section">
+    <div class="wrap">
+      <div class="contact-grid">
+        <div>
+          <p class="eyebrow">Get in Touch</p>
+          <h2 class="h2">Let's connect on statistics &amp; research.</h2>
+          <p class="lead">Open to research collaborations, graduate opportunities, and conversations in survival analysis, machine learning, and public health.</p>
+          <div class="hero-cta" style="margin-top:var(--sp-6);animation:none;">
+            <a class="btn btn-primary" href="tel:+8801516378729">+880 1516 378 729</a>
+            <a class="btn btn-ghost" href="Istiack_Ahmed_CV.pdf" target="_blank" rel="noopener">Download CV (PDF)</a>
+          </div>
+        </div>
+        <div class="contact-links">
+          <a class="contact-link" href="tel:+8801516378729">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.12.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.58 2.81.7A2 2 0 0 1 22 16.92z" stroke-linejoin="round"/></svg>
+            <span><span class="k">Phone</span><span class="v">+880 1516 378 729</span></span>
+          </a>
+          <a class="contact-link" href="Istiack_Ahmed_CV.pdf" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z" stroke-linejoin="round"/><path d="M14 2v6h6M8 13h8M8 17h5" stroke-linecap="round"/></svg>
+            <span><span class="k">Curriculum Vitae</span><span class="v">Download PDF</span></span>
+          </a>
+          <a class="contact-link" href="#hero">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 21s-7-5.2-9.5-9.4C.6 8 2 4 6 3.2c2.3-.4 4.3.8 6 2.8 1.7-2 3.7-3.2 6-2.8 4 .8 5.4 4.8 3.5 8.4C19 15.8 12 21 12 21Z" stroke-linejoin="round"/></svg>
+            <span><span class="k">Location</span><span class="v">Rajshahi, Bangladesh</span></span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<dialog id="detail-modal" class="project-modal" aria-modal="true" aria-labelledby="modal-kicker">
+  <div class="project-modal-bar">
+    <span id="modal-kicker" class="project-kicker"></span>
+    <button type="button" class="project-modal-close" aria-label="Close modal">&times;</button>
+  </div>
+  <div class="project-modal-body" id="modal-body"></div>
+</dialog>
+
+<footer>
+  <div class="wrap">
+    <p>&copy; 2026 Istiack Ahmed</p>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var sections = Array.prototype.slice.call(document.querySelectorAll('main .section[id]'));
+  var navLinks = Array.prototype.slice.call(document.querySelectorAll('[data-sec]'));
+  var fill = document.getElementById('cdf-fill');
+  var label = document.getElementById('cdf-label');
+  var reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  function onScroll(){
+    var doc = document.documentElement;
+    var scrollTop = window.scrollY || doc.scrollTop;
+    var height = doc.scrollHeight - doc.clientHeight;
+    var pct = height > 0 ? Math.min(100, Math.max(0, (scrollTop / height) * 100)) : 0;
+    if (fill) fill.style.width = pct + '%';
+    if (label) label.classList.toggle('show', scrollTop > 40);
+
+    var current = sections[0] && sections[0].id;
+    var probe = scrollTop + window.innerHeight * 0.32;
+    for (var i = 0; i < sections.length; i++){
+      if (sections[i].offsetTop <= probe) current = sections[i].id;
+    }
+    if (height > 0 && scrollTop >= height - 2 && sections.length){
+      current = sections[sections.length - 1].id;
+    }
+    navLinks.forEach(function(a){
+      a.classList.toggle('active', a.getAttribute('data-sec') === current);
+    });
+  }
+
+  var ticking = false;
+  window.addEventListener('scroll', function(){
+    if (!ticking){
+      window.requestAnimationFrame(function(){ onScroll(); ticking = false; });
+      ticking = true;
+    }
+  }, {passive:true});
+  window.addEventListener('resize', onScroll);
+  onScroll();
+
+  // Staggered scroll reveals
+  var revealTargets = Array.prototype.slice.call(document.querySelectorAll(
+    '.section-head, .ribbon-card, .fact-card, .contact-link'
+  ));
+  if ('IntersectionObserver' in window && !reducedMotion){
+    var parentCounts = new Map();
+    revealTargets.forEach(function(el){
+      var p = el.parentElement;
+      var idx = parentCounts.get(p) || 0;
+      parentCounts.set(p, idx + 1);
+      if (idx > 0 && !el.classList.contains('section-head')){
+        el.style.setProperty('--stagger', Math.min(idx * 80, 320) + 'ms');
+      }
+      el.classList.add('reveal');
+    });
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(entry){
+        if (entry.isIntersecting){
+          entry.target.classList.add('is-visible');
+          io.unobserve(entry.target);
+        }
+      });
+    }, {threshold:0.10, rootMargin:'0px 0px -36px 0px'});
+    revealTargets.forEach(function(el){ io.observe(el); });
+  } else {
+    revealTargets.forEach(function(el){ el.classList.add('is-visible'); });
+  }
+
+  // Clickable modal cards
+  var modal = document.getElementById('detail-modal');
+  var modalKicker = document.getElementById('modal-kicker');
+  var modalBody = document.getElementById('modal-body');
+  var modalClose = modal && modal.querySelector('.project-modal-close');
+
+  function openModal(card){
+    var tpl = card.querySelector('template.card-full-tpl');
+    if (!modal || !modalBody || !tpl) return;
+    if (modalKicker) modalKicker.textContent = card.getAttribute('data-modal-kicker') || '';
+    modalBody.innerHTML = '';
+    modalBody.appendChild(tpl.content.cloneNode(true));
+    if (typeof modal.showModal === 'function') modal.showModal();
+    else modal.setAttribute('open', '');
+    modalBody.scrollTop = 0;
+  }
+  function closeModal(){
+    if (!modal) return;
+    if (typeof modal.close === 'function') modal.close();
+    else modal.removeAttribute('open');
+  }
+
+  Array.prototype.slice.call(document.querySelectorAll('[data-modal-kicker]')).forEach(function(card){
+    card.addEventListener('click', function(){ openModal(card); });
+    card.addEventListener('keydown', function(e){
+      if (e.key === 'Enter' || e.key === ' '){
+        e.preventDefault();
+        openModal(card);
+      }
+    });
+  });
+  if (modalClose) modalClose.addEventListener('click', closeModal);
+  if (modal){
+    modal.addEventListener('click', function(e){
+      if (e.target === modal) closeModal();
+    });
+  }
+
+  // Tactile click pulse on all ribbon cards
+  if (!reducedMotion){
+    Array.prototype.slice.call(document.querySelectorAll('.ribbon-card')).forEach(function(card){
+      card.addEventListener('pointerdown', function(){
+        card.classList.remove('is-clicked');
+        void card.offsetWidth;
+        card.classList.add('is-clicked');
+      });
+      card.addEventListener('animationend', function(){
+        card.classList.remove('is-clicked');
+      });
+    });
+  }
+})();
+</script>
+</body>
+</html>
